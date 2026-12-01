@@ -3,7 +3,7 @@ package day4
 import (
 	"fmt"
 
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 func Run() {
@@ -12,7 +12,7 @@ func Run() {
 }
 
 func run1() {
-	lines := utils.ReadLinesFromFile("./04/input.txt")
+	lines := utils.ReadLinesFromFile("./2025/04/input.txt")
 	grid := buildGrid(lines)
 	sum := 0
 

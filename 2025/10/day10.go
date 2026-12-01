@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/draffensperger/golp"
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 var test = []string{
@@ -31,7 +31,7 @@ func Run() {
 }
 
 func run1() {
-	lines := utils.ReadLinesFromFile("./10/input.txt")
+	lines := utils.ReadLinesFromFile("./2025/10/input.txt")
 	diagrams := parse(lines)
 
 	results := []int{}

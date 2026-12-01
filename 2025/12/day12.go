@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 func Run() {
@@ -13,7 +13,7 @@ func Run() {
 }
 
 func run() {
-	input := utils.ReadFile("./12/input.txt")
+	input := utils.ReadFile("./2025/12/input.txt")
 	parts := strings.Split(input, "\n\n")
 
 	gifts := make([]int, 0)

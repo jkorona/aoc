@@ -1,4 +1,4 @@
-module github.com/jkorona/aoc2025
+module github.com/jkorona/aoc
 
 go 1.25.3
 

@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 var test = []string{
@@ -28,7 +28,7 @@ func Run() {
 }
 
 func run1() {
-	lines := utils.ReadLinesFromFile("./09/input.txt") // test
+	lines := utils.ReadLinesFromFile("./2025/09/input.txt") // test
 	points := stringsToPoints(lines)
 
 	max := float64(0)

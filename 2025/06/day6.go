@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 var test = []string{
@@ -21,7 +21,7 @@ func Run() {
 }
 
 func run1() {
-	lines := utils.ReadLinesFromFile("./06/input.txt")
+	lines := utils.ReadLinesFromFile("./2025/06/input.txt")
 
 	ops := make([]string, 0)
 	last := lines[len(lines)-1]

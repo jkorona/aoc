@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 type Node struct {
@@ -18,7 +18,7 @@ func Run() {
 }
 
 func run1() {
-	lines := utils.ReadLinesFromFile("./11/input.txt")
+	lines := utils.ReadLinesFromFile("./2025/11/input.txt")
 	nodes := parse(lines)
 
 	fmt.Println("Day 11, part 1:", findNumOfPaths(nodes, "you", "you", "out"))

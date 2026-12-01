@@ -4,26 +4,25 @@ import (
 	"fmt"
 	"strconv"
 
-	. "github.com/jkorona/aoc2025/utils"
+	. "github.com/jkorona/aoc/utils"
 )
 
 var test = []string{
- "L68",
- "L30",
- "R48",
- "L5",
- "R60",
- "L55",
- "L1",
- "L99",
- "R14",
- "L82",
+	"L68",
+	"L30",
+	"R48",
+	"L5",
+	"R60",
+	"L55",
+	"L1",
+	"L99",
+	"R14",
+	"L82",
 }
 
 var test2 = []string{
 	"L300",
 }
-
 
 func Run() {
 	run1()
@@ -31,26 +30,26 @@ func Run() {
 }
 
 func run1() {
-	var input = ReadLinesFromFile("./01/input.txt")
-	
-	var currPos = 50;
-	var counter = 0;
+	var input = ReadLinesFromFile("./2025/01/input.txt")
+
+	var currPos = 50
+	var counter = 0
 
 	for _, t := range input {
 		var (
-			dir = t[0]
+			dir      = t[0]
 			steps, _ = strconv.Atoi(t[1:])
 		)
 		switch dir {
 		case 'L':
 			currPos = (currPos - steps) % 100
-			if (currPos < 0) {
+			if currPos < 0 {
 				currPos = 100 + currPos
 			}
 		case 'R':
 			currPos = (currPos + steps) % 100
 		}
-		
+
 		if currPos == 0 {
 			counter++
 		}
@@ -61,15 +60,15 @@ func run1() {
 
 func run2() {
 	var input = ReadLinesFromFile("./01/input.txt")
-	
-	var currPos = 50;
-	var counter = 0;
+
+	var currPos = 50
+	var counter = 0
 
 	for _, t := range input {
 		var (
-			dir = t[0]
+			dir      = t[0]
 			steps, _ = strconv.Atoi(t[1:])
-			newPos int
+			newPos   int
 		)
 		switch dir {
 		case 'L':
@@ -78,13 +77,13 @@ func run2() {
 			newPos = currPos + steps
 		}
 
-		if (newPos > 0) {
+		if newPos > 0 {
 			var rounds int = (newPos / 100)
 			currPos = newPos % 100
 			counter += rounds
-		} else if (newPos < 0) {
+		} else if newPos < 0 {
 			var rounds int = -(newPos / 100)
-			if (currPos != 0) {
+			if currPos != 0 {
 				rounds++
 			}
 			currPos = newPos % 100

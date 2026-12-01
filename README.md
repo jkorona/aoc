@@ -1,18 +1,20 @@
-# Advent of Code 2025
+# Advent of Code 
 
 This repo is a storage for my solutions to AoC '25 puzzles. All written in Go.
 
-https://adventofcode.com/2025
+See the puzzles:
+- 2026 https://adventofcode.com/2026
+- 2025 https://adventofcode.com/2025
 
 ## How to run 
 
 ```
-> go run . <day number>
+> go run . <year number> <day number>
 ```
 
 ## Notes
 
-### Day 10
+### 2025 Day 10
 
 Day 10 task solution for part 2 uses [golp](https://github.com/draffensperger/golp) library, therefore you need to follow installation guide in its readme in order to run it.
 

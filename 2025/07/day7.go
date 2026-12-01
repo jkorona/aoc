@@ -3,7 +3,7 @@ package day7
 import (
 	"fmt"
 
-	"github.com/jkorona/aoc2025/utils"
+	"github.com/jkorona/aoc/utils"
 )
 
 var test = []string{
@@ -31,7 +31,7 @@ func Run() {
 }
 
 func run1() {
-	lines := utils.ReadLinesFromFile("./07/input.txt")
+	lines := utils.ReadLinesFromFile("./2025/07/input.txt")
 
 	head := lines[0]
 	rest := lines[1:]
