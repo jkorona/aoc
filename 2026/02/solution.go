@@ -47,16 +47,6 @@ func run1(program string) {
 
 func run2(program string) {
 	steps := strings.Split(program, "")
-	// 1. build the dictionary map[string]int color -> number of occurrences in the program
-	// 2. get slice of colors in the order
-	// 3. until dictionary is empty:
-	//	a. get the current color
-	//  b. find the farest color
-	//  c. check in ditionary if the farest color is still available
-	//  d. if yes, add the distance to the total and remove the farest color from the dictionary
-	//  e. if no, find the next farest color and repeat c-d
-	//  f. if no more colors are available, break the loop
-
 	dict := make(map[string]int)
 	for _, step := range steps {
 		dict[step]++
