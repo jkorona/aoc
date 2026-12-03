@@ -1,6 +1,6 @@
 # Advent of Code 
 
-This repo is a storage for my solutions to AoC '25 puzzles. All written in Go.
+This repo is a storage for my solutions to AoC puzzles. All written in Go.
 
 See the puzzles:
 - 2026 https://adventofcode.com/2026
