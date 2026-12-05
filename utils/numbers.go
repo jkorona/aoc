@@ -7,3 +7,17 @@ func Sum(nums []int) int {
 	}
 	return sum
 }
+
+func Min(nums []int) int {
+	if len(nums) == 0 {
+		return 0
+	}
+
+	min := nums[0]
+	for _, num := range nums {
+		if num < min {
+			min = num
+		}
+	}
+	return min
+}
