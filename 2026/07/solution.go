@@ -24,10 +24,10 @@ func run1(insts map[string]*Descriptor) {
 	fmt.Printf("%d,%d\n", x, y)
 }
 
-// func run2(insts map[string]*Descriptor) {
-// 	x, y := find(insts, "X")
-// 	fmt.Printf("%d,%d\n", x, y)
-// }
+func run2(insts map[string]*Descriptor) {
+	// x, y := find(insts, "X")
+	// fmt.Printf("%d,%d\n", x, y)
+}
 
 func find(insts map[string]*Descriptor, pt string) (int, int) {
 	desc := insts[pt]
