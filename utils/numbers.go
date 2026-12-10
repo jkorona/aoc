@@ -8,6 +8,14 @@ func Sum(nums []int) int {
 	return sum
 }
 
+func Mul(nums []int) int {
+	sum := 1
+	for _, num := range nums {
+		sum *= num
+	}
+	return sum
+}
+
 func Min(nums []int) int {
 	if len(nums) == 0 {
 		return 0
