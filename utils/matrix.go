@@ -101,3 +101,21 @@ func (c *MatrixCursor) Adjecent() []*MatrixCursor {
 func (c *MatrixCursor) ID() string {
 	return fmt.Sprintf("%d,%d", c.x, c.y)
 }
+
+func (c *MatrixCursor) GetMovedBy(dx, dy int) (*MatrixCursor, bool) {
+	x := c.x + dx
+	y := c.y + dy
+
+	if x < 0 || y < 0 || y >= len(*c.matrix) || x >= len((*c.matrix)[0]) {
+		return nil, false
+	}
+
+	return NewMatrixCursor(c.matrix, x, y), true
+}
+
+func (c *MatrixCursor) Point() Point {
+	return Point{
+		X: c.x,
+		Y: c.y,
+	}
+}
