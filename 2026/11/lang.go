@@ -89,14 +89,14 @@ func transform(expr string, ranges []Range) []Range {
 		switch matches[4] {
 		case ">":
 			value, _ := strconv.Atoi(matches[5])
-			newRanges = append(newRanges, Range{lo: max(newLo, int64(value+1)), hi: newHi})
-			newRanges = append(newRanges, Range{lo: r.lo, hi: min(r.hi, int64(value))})
+			newRanges = append(newRanges, Range{max(newLo, int64(value+1)), newHi})
+			newRanges = append(newRanges, Range{r.lo, min(r.hi, int64(value))})
 		case "<":
 			value, _ := strconv.Atoi(matches[5])
-			newRanges = append(newRanges, Range{lo: newLo, hi: min(newHi, int64(value-1))})
-			newRanges = append(newRanges, Range{lo: max(r.lo, int64(value)), hi: r.hi})
+			newRanges = append(newRanges, Range{newLo, min(newHi, int64(value-1))})
+			newRanges = append(newRanges, Range{max(r.lo, int64(value)), r.hi})
 		default:
-			newRanges = append(newRanges, Range{lo: newLo, hi: newHi})
+			newRanges = append(newRanges, Range{newLo, newHi})
 		}
 	}
 
@@ -122,7 +122,7 @@ func merge(ranges []Range) []Range {
 		}
 
 		if r.lo <= hi+1 && r.hi >= lo-1 {
-			newRanges[len(newRanges)-1] = Range{lo: min(r.lo, lo), hi: max(r.hi, hi)}
+			newRanges[len(newRanges)-1] = Range{min(r.lo, lo), max(r.hi, hi)}
 		} else {
 			newRanges = append(newRanges, r)
 		}
