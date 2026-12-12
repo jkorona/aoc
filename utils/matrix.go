@@ -31,6 +31,14 @@ func (mx *Matrix) FindAll(pattern rune) []*MatrixCursor {
 	return all
 }
 
+func (mx *Matrix) ForEach(fn func(cursor *MatrixCursor)) {
+	for y := range *mx {
+		for x := range (*mx)[y] {
+			fn(mx.Cursor().Get(x, y))
+		}
+	}
+}
+
 type MatrixCursor struct {
 	x, y   int
 	matrix *Matrix
