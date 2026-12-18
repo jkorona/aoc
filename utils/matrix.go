@@ -1,6 +1,9 @@
 package utils
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 type Matrix [][]rune
 
@@ -31,11 +34,29 @@ func (mx *Matrix) FindAll(pattern rune) []*MatrixCursor {
 	return all
 }
 
+func (mx *Matrix) FindFn(fn func(c *MatrixCursor) bool) *MatrixCursor {
+	for y, row := range *mx {
+		for x := range row {
+			c := NewMatrixCursor(mx, x, y)
+			if fn(c) {
+				return c
+			}
+		}
+	}
+	return nil
+}
+
 func (mx *Matrix) ForEach(fn func(cursor *MatrixCursor)) {
 	for y := range *mx {
 		for x := range (*mx)[y] {
 			fn(mx.Cursor().Get(x, y))
 		}
+	}
+}
+
+func (mx *Matrix) Print() {
+	for _, row := range *mx {
+		println(strings.Join(strings.Split(string(row), ""), " "))
 	}
 }
 
@@ -54,6 +75,10 @@ func NewMatrixCursor(m *Matrix, x, y int) *MatrixCursor {
 
 func (c *MatrixCursor) Value() rune {
 	return (*c.matrix)[c.y][c.x]
+}
+
+func (c *MatrixCursor) Set(val rune) {
+	(*c.matrix)[c.y][c.x] = val
 }
 
 func (c *MatrixCursor) Get(x, y int) *MatrixCursor {
@@ -119,6 +144,17 @@ func (c *MatrixCursor) GetMovedBy(dx, dy int) (*MatrixCursor, bool) {
 	}
 
 	return NewMatrixCursor(c.matrix, x, y), true
+}
+
+func (c *MatrixCursor) Next() (*MatrixCursor, bool) {
+	pt := c.Point()
+	if pt.X < len((*c.matrix)[pt.Y])-1 {
+		return c.Get(pt.X+1, pt.Y), true
+	}
+	if pt.Y < len(*c.matrix)-1 {
+		return c.Get(0, pt.Y+1), true
+	}
+	return nil, false
 }
 
 func (c *MatrixCursor) Point() Point {
