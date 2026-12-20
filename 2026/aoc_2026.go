@@ -12,6 +12,7 @@ import (
 	day9 "github.com/jkorona/aoc/2026/09"
 	day10 "github.com/jkorona/aoc/2026/10"
 	day11 "github.com/jkorona/aoc/2026/11"
+	day12 "github.com/jkorona/aoc/2026/12"
 )
 
 var AoC_2026 = map[string]func(){
@@ -26,4 +27,5 @@ var AoC_2026 = map[string]func(){
 	"9":  day9.Run,
 	"10": day10.Run,
 	"11": day11.Run,
+	"12": day12.Run,
 }

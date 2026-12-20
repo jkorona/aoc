@@ -22,6 +22,10 @@ func (mx *Matrix) Cursor() *MatrixCursor {
 	return NewMatrixCursor(mx, 0, 0)
 }
 
+func (mx *Matrix) CursorAt(pt Point) *MatrixCursor {
+	return NewMatrixCursor(mx, pt.X, pt.Y)
+}
+
 func (mx *Matrix) FindAll(pattern rune) []*MatrixCursor {
 	all := make([]*MatrixCursor, 0)
 	for y, row := range *mx {
@@ -52,6 +56,14 @@ func (mx *Matrix) ForEach(fn func(cursor *MatrixCursor)) {
 			fn(mx.Cursor().Get(x, y))
 		}
 	}
+}
+
+func (mx *Matrix) Width() int {
+	return len((*mx)[0])
+}
+
+func (mx *Matrix) Height() int {
+	return len(*mx)
 }
 
 func (mx *Matrix) Print() {
