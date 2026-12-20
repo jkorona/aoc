@@ -113,9 +113,9 @@ func (ws *WarehouseSolver) solveRecursive(id string, level int, entry Side, exit
 			if next == nil {
 				continue
 			}
-			if _, ok := visited[fk(next.Point(), entry)]; !ok {
+			if _, ok := visited[fk(next.Point(), trace.entry)]; !ok {
 				newExit := flip[newEntry]
-				if newExit != entry {
+				if newExit != trace.entry {
 					dist := ws.solveWithCache(string(cs.Value()), level-1, trace.entry, newExit)
 					if dist != math.MaxInt {
 						queue.Enqueue(Trace{
@@ -186,6 +186,6 @@ func cacheKey(id string, level int, entry Side, exit Side) string {
 	return fmt.Sprintf("%s|%d|%s|%s", id, level, entry, exit)
 }
 
-func val[T any](val T, ok bool) T {
+func val[T any](val T, _ bool) T {
 	return val
 }
