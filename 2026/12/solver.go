@@ -86,13 +86,13 @@ func (ws *WarehouseSolver) solveRecursive(id string, level int, entry Side, exit
 	start := entries[entry]
 	end := entries[exit]
 
-	visited := map[string]bool{fk(start, entry): true}
+	visited := map[utils.Point]bool{start: true}
 	queue := utils.NewQueue[Trace]()
 	queue.Enqueue(Trace{point: start, entry: entry, dist: 0})
 
 	for !queue.IsEmpty() {
 		trace, _ := queue.Dequeue()
-		visited[fk(trace.point, trace.entry)] = true
+		visited[trace.point] = true
 		cs := mx.CursorAt(trace.point)
 
 		if trace.point == end {
@@ -113,7 +113,7 @@ func (ws *WarehouseSolver) solveRecursive(id string, level int, entry Side, exit
 			if next == nil {
 				continue
 			}
-			if _, ok := visited[fk(next.Point(), trace.entry)]; !ok {
+			if _, ok := visited[next.Point()]; !ok {
 				newExit := flip[newEntry]
 				if newExit != trace.entry {
 					dist := ws.solveWithCache(string(cs.Value()), level-1, trace.entry, newExit)
@@ -176,10 +176,6 @@ func bfs(mx utils.Matrix, start utils.Point) Distances {
 	}
 
 	return dists
-}
-
-func fk(pt utils.Point, dir Side) string {
-	return fmt.Sprintf("%d|%d|%s", pt.X, pt.Y, dir)
 }
 
 func cacheKey(id string, level int, entry Side, exit Side) string {
