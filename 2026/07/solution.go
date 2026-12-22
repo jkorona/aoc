@@ -10,23 +10,17 @@ import (
 func Run() {
 	data := utils.ReadLinesFromFile("./2026/07/input.txt")
 
+	run1(data)
+	run2(data)
+}
+
+func run1(data []string) {
 	insts := make(map[string]*Descriptor)
 	for _, line := range data {
 		insts[id(line)] = parse(line)
 	}
-
-	run1(insts)
-	run2(insts)
-}
-
-func run1(insts map[string]*Descriptor) {
 	x, y := find(insts, "SHOVEL")
 	fmt.Printf("%d,%d\n", x, y)
-}
-
-func run2(insts map[string]*Descriptor) {
-	// x, y := find(insts, "X")
-	// fmt.Printf("%d,%d\n", x, y)
 }
 
 func find(insts map[string]*Descriptor, pt string) (int, int) {
@@ -57,4 +51,56 @@ func find(insts map[string]*Descriptor, pt string) (int, int) {
 	desc.x = x
 	desc.y = y
 	return x, y
+}
+
+func run2(data []string) {
+	equations := make([]*Equation, 0, len(data))
+	for _, line := range data {
+		desc := parse(line)
+
+		equations = append(equations, descToEquation(id(line), desc))
+	}
+
+	vars := make(map[string]bool)
+	for _, eq := range equations {
+		for v := range eq.coefficients {
+			vars[v] = true
+		}
+	}
+
+	for v := range vars {
+		if v == "X" {
+			continue
+		}
+
+		var pivot *Equation
+
+		for _, eq := range equations {
+			if eq.used || eq.coefficients[v] == 0 {
+				continue
+			}
+
+			if pivot == nil {
+				pivot = eq
+				pivot.used = true
+				continue
+			}
+
+			eliminate(eq, pivot, v)
+		}
+	}
+
+	for _, eq := range equations {
+		if eq.used {
+			continue
+		}
+
+		if c, ok := eq.coefficients["X"]; ok && len(eq.coefficients) == 1 {
+			x := eq.rhsX / c
+			y := eq.rhsY / c
+
+			fmt.Printf("%.0f,%.0f\n", x, y)
+			return
+		}
+	}
 }
